@@ -1,6 +1,7 @@
 package com.practise.crud.Controller;
 
 
+import com.practise.crud.exception.UserNotFoundException;
 import com.practise.crud.model.User;
 import com.practise.crud.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -25,11 +26,33 @@ public class UserController {
 
     @GetMapping("/user/{id}")
     User getUser(@PathVariable Long id){
-        return user.findById(id). orElseThrow(() -> new RuntimeException("User not found with id: " + id));
+        return user.findById(id). orElseThrow(() -> new UserNotFoundException("User not found with id: " + id));
     }
 
     @GetMapping("/users")
     List<User> getAllUsers(){
         return user.findAll();
     }
+
+    @PutMapping("/user/{id}")
+    User updateUser(@RequestBody User updateUser , @PathVariable Long id)
+        {
+            return user.findById(id).map(users -> {
+                users.setName(updateUser.getName());
+                users.setUsername(updateUser.getUsername());
+                users.setEmail(updateUser.getEmail());
+                return user.save(users);
+            }).orElseThrow(() -> new UserNotFoundException("User not found with id: " + id));
+        }
+
+        @DeleteMapping("/user/{id}")
+        String deleteUser(@PathVariable Long id){
+        if(!user.existsById(id)){
+            throw new UserNotFoundException("User not found with id: " + id);
+        } else {
+            user.deleteById(id);
+            return "User Deleted Successfully";
+        }
+        }
+
 }

@@ -7,6 +7,7 @@ import Navbar from './Navbar'
 import Home from './Home'
 import { BrowserRouter , Route , Routes } from 'react-router-dom'
 import AddUser from './AddUser'
+import EditUser from './EditUser'
 
 function App() {
 
@@ -19,6 +20,7 @@ function App() {
       <Routes>
         <Route exact path="/" element={<Home />}/>
         <Route exact path="/adduser" element={<AddUser />}/>
+        <Route exacct path="/edituser/:id" element={<EditUser />}/>
       </Routes>
     </BrowserRouter>
     </>

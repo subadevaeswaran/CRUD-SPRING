@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import Navbar from './Navbar';
+import { Link, useParams } from 'react-router-dom';
 
 
 function Home() {
+    const{id} = useParams();
     const[user,setUser] = useState([]);
 
     useEffect(() =>{
@@ -14,6 +16,11 @@ function Home() {
     const loadUser = async () =>{
         const result = await axios.get("http://localhost:8080/users");
         setUser(result.data);
+    }
+
+    const deleteUser = async (id) => {
+      await axios.delete(`http://localhost:8080/user/${id}`)
+      loadUser();
     }
   return (
     <>
@@ -39,8 +46,8 @@ function Home() {
       <td>{users.email}</td>
       <td>
         <button className='btn btn-primary mx-2'>View</button>
-        <button className='btn btn-outline-primary mx-2'>Edit</button>
-        <button className='btn btn-danger mx-2'>Delete</button>
+       <Link to={`/edituser/${users.id}`} ><button className='btn btn-outline-primary mx-2'>Edit</button></Link> 
+        <button className='btn btn-danger mx-2' onClick={()=> deleteUser(users.id)}>Delete</button>
       </td>
     </tr>
     ))}
